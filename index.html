@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mary Lyn | Web Designer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            margin-top: 60px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            animation: zoom 0.3s ease;
+        }
+
+        .contact-modal-inner {
+            background: #1a1a1a;
+            max-width: 500px;
+            margin: 50px auto; 
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #ff4d4d;
+            text-align: center;
+            color: white;
+            position: relative;
+            max-height: 80vh; 
+            overflow-y: auto; 
+        }
+
+        .contact-modal-inner::-webkit-scrollbar { width: 6px; }
+        .contact-modal-inner::-webkit-scrollbar-thumb { background: #ff4d4d; border-radius: 10px; }
+
+        .contact-modal-inner h2 { color: #ff4d4d; margin-bottom: 20px; }
+        .contact-info-block { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #333; }
+        .contact-info-block h4 { color: #bbb; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
+        .contact-info-block a, .contact-info-block p { color: #fff; font-size: 1.1rem; text-decoration: none; font-weight: 600; }
+        .contact-info-block a:hover { color: #ff4d4d; }
+
+        .business-box {
+            background: #000;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ff4d4d;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .business-box h3 { color: #ff4d4d; margin-bottom: 10px; font-size: 1.2rem; }
+        .business-box p { font-size: 0.9rem; color: #ccc; line-height: 1.5; margin-bottom: 15px; }
+        
+        .view-btn {
+            display: inline-block;
+            background: #ff4d4d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .view-btn:hover { background: white; color: #ff4d4d; }
+
+        .close-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .close-btn:hover { background: #e74c3c; border-color: #e74c3c; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background: #1a1a1a;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid #333;
+            color: white;
+        }
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: #ff4d4d;
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.2);
+        }
+        .service-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        #services h2 { color: #1a1a1a; text-align: center; }
+
+        @keyframes zoom { from {transform: scale(0.9); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Mary<span>Lyn</span></div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+        <a href="javascript:void(0)" onclick="openContactModal()" class="nav-contact">Hire Me</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h3>Hi, I'm <span>Mary Lyn Sabuero</span></h3>
+            <h1>IT Student & Web Designer</h1>
+            <p>An Information Technology student from the University of Cebu – Banilad Campus. I love turning code into creative designs and building websites that make an impact.</p>
+            
+            <div class="hero-btns">
+                <a href="javascript:void(0)" onclick="openContactModal()" class="btn-red">Contact Me</a>
+                <a href="https://linkedin.com/in/mary-lyn-sabueero-38b69a3bb" target="_blank" class="btn-outline">LinkedIn Profile</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="red-circle"></div>
+            <img src="image.jpg" alt="Mary Lyn Profile">
+        </div>
+    </header>
+
+    <section id="services" class="container">
+        <h2 style="text-align: center;">Professional Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🌐</span>
+                <h3>Web Design & Development</h3>
+                <p>Specializing in <b>Responsive Design</b>, <b>Performance Optimization</b>, and <b>Custom Landing Pages</b>.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🎨</span>
+                <h3>UI/UX Design</h3>
+                <p>Providing <b>Interactive Prototyping</b>, <b>Wireframing</b>, and <b>User-Centric Interfaces</b>.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📱</span>
+                <h3>Mobile & Tech Solutions</h3>
+                <p>Focusing on <b>Android UI Development</b>, <b>Database Management</b>, and <b>System Analysis</b>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I am a dedicated <strong>Information Technology student</strong> at the <strong>University of Cebu – Banilad Campus</strong>. My academic journey has provided me with a strong foundation in system analysis, database management, and networking.</p>
+            </div>
+            <div class="skills-card">
+                <h3>My Creative Stack</h3>
+                <p><strong>Design:</strong> UI/UX Design, Figma, Adobe XD</p>
+                <p><strong>Development:</strong> HTML5, CSS3, JavaScript, Kotlin</p>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- EDUCATION SECTION (ADDED ONLY) -->
+    <section id="education" class="container">
+        <h2>Educational Background</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>College:</strong> University of Cebu – Banilad Campus</p>
+                <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+                <p>2023 - Present</p>
+
+                <br>
+
+                <p><strong>Senior High School:</strong> San Roque College de Cebu</p>
+                <p><strong>Strand:</strong> Science, Technology, Engineering, and Mathematics (STEM)</p>
+                <p>2021 - 2023</p>
+
+                <br>
+
+                <p><strong>Junior High School:</strong> Holy Infant School of Tagbilaran</p>
+                <p>2017 - 2021</p>
+
+                <br>
+
+                <p><strong>Elementary:</strong> Dao Elementary School</p>
+                <p>2011 - 2017</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container bg-light">
+        <h2>Selected Works</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Constructura App</h3>
+                <p>CONSTRUCTURA: AI-Powered Construction Site Management System.</p>
+                <a href="javascript:void(0)" onclick="openModal('c.jpg')" class="project-link">View Design →</a>
+            </div>
+            <div class="project-card">
+                <h3>Public Awareness Portal</h3>
+                <p>A web project for community awareness in Bohol.</p>
+                <a href="javascript:void(0)" onclick="openModal('catig.jpg')" class="project-link">View Case Study →</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="workModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">← Back</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <div id="contactModal" class="modal">
+        <span class="close-btn" onclick="closeContactModal()">← Back to Portfolio</span>
+        <div class="contact-modal-inner">
+            <h2>Let's Work Together</h2>
+            <div class="contact-info-block">
+                <h4>Email</h4>
+                <a href="mailto:heyamruiz09@gmail.com">heyamruiz09@gmail.com</a>
+            </div>
+
+            <div class="business-box">
+                <h4>My Entrepreneurial Side</h4>
+                <h3>Thalie & Sevi Finds</h3>
+                <p>Trendy brand-new bags, captivating perfumes, and curated fashion items. We also offer handpicked pre-loved treasures at budget-friendly prices.</p>
+                <button onclick="openBusinessModal('finds.jpg')" class="view-btn">View My Page →</button>
+            </div>
+
+            <div class="contact-info-block">
+                <h4>LinkedIn</h4>
+                <a href="https://linkedin.com/in/mary-lyn-sabueero-38b69a3bb" target="_blank">Mary Lyn Sabuero</a>
+            </div>
+            <div class="contact-info-block" style="border:none;">
+                <h4>Location</h4>
+                <p>Cebu City, Philippines</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mary Lyn R. Sabuero | Crafted with passion.</p>
+    </footer>
+
+    <script>
+        // Common Modal opening for projects
+        function openModal(imgSrc) {
+            document.getElementById("workModal").style.display = "block";
+            document.getElementById("modalImg").src = imgSrc;
+            document.body.style.overflow = "hidden";
+            // Important: ensure workModal back button only closes itself
+            document.querySelector("#workModal .close-btn").setAttribute("onclick", "closeModal()");
+        }
+
+        // Special opener for business page to prevent layering issues
+        function openBusinessModal(imgSrc) {
+            document.getElementById("contactModal").style.display = "none";
+            document.getElementById("workModal").style.display = "block";
+            document.getElementById("modalImg").src = imgSrc;
+            // Change Back button to return to Contact Modal
+            document.querySelector("#workModal .close-btn").setAttribute("onclick", "closeBusinessModal()");
+        }
+
+        function closeModal() {
+            document.getElementById("workModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        function closeBusinessModal() {
+            document.getElementById("workModal").style.display = "none";
+            document.getElementById("contactModal").style.display = "block";
+        }
+
+        function openContactModal() {
+            document.getElementById("contactModal").style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeContactModal() {
+            document.getElementById("contactModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        window.onclick = function(event) {
+            if (event.target.className === "modal") {
+                if (event.target.id === "workModal") {
+                    // Check if we came from business or project
+                    const currentOnclick = document.querySelector("#workModal .close-btn").getAttribute("onclick");
+                    if(currentOnclick === "closeBusinessModal()") {
+                        closeBusinessModal();
+                    } else {
+                        closeModal();
+                    }
+                } else {
+                    closeContactModal();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
